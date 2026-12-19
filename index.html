@@ -1,698 +1,259 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Soft Études | Passerelle vers softetudes.fr</title>
-  <meta name="description" content="Passerelle GitHub vers Soft Études, une application web de notes de calcul et de modules métier évolutifs." />
-  <meta property="og:title" content="Soft Études | Notes de calcul en ligne" />
-  <meta property="og:description" content="Découvrez le projet Soft Études et accédez au site officiel softetudes.fr." />
-  <meta property="og:image" content="assets/softetudes-hero.png" />
-
-  <style>
-    :root {
-      --ink: #18211f;
-      --ink-soft: #44504c;
-      --paper: #fbf8f1;
-      --paper-strong: #fffdf8;
-      --line: rgba(24, 33, 31, 0.14);
-      --teal: #1f7a73;
-      --teal-dark: #14544f;
-      --amber: #d99a32;
-      --white: #ffffff;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      min-height: 100%;
-    }
-
-    body {
-      margin: 0;
-      overflow: hidden;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    a {
-      color: inherit;
-    }
-
-    .page {
-      position: relative;
-      min-height: 100svh;
-      height: 100vh;
-      display: flex;
-      overflow: hidden;
-      background: var(--paper);
-    }
-
-    .page::before {
-      position: absolute;
-      inset: 0;
-      content: "";
-      background:
-        linear-gradient(90deg, rgba(251, 248, 241, 0.98) 0%, rgba(251, 248, 241, 0.9) 31%, rgba(251, 248, 241, 0.66) 54%, rgba(251, 248, 241, 0.18) 100%),
-        url("assets/softetudes-hero.png") right center / cover no-repeat;
-    }
-
-    .page::after {
-      position: absolute;
-      inset: 0;
-      content: "";
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(251, 248, 241, 0.18)),
-        radial-gradient(circle at 16% 84%, rgba(31, 122, 115, 0.16), rgba(31, 122, 115, 0) 34%);
-      pointer-events: none;
-    }
-
-    .shell {
-      position: relative;
-      z-index: 1;
-      width: min(1200px, calc(100% - 40px));
-      height: 100%;
-      margin: 0 auto;
-      padding: 22px 0;
-      display: grid;
-      grid-template-rows: auto minmax(0, 1fr);
-      gap: 16px;
-    }
-
-    .topbar,
-    .panel,
-    .fact {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 253, 248, 0.84);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 16px 42px rgba(24, 33, 31, 0.1);
-    }
-
-    .topbar {
-      min-height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 12px 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 850;
-    }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
-      border-radius: 8px;
-      background: var(--ink);
-      color: var(--paper-strong);
-      font-weight: 900;
-    }
-
-    .topbar-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--ink-soft);
-      font-size: 0.93rem;
-      font-weight: 700;
-    }
-
-    .live-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: var(--teal);
-      box-shadow: 0 0 0 5px rgba(31, 122, 115, 0.14);
-    }
-
-    .stage {
-      min-height: 0;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(340px, 430px);
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    .intro {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 4px 0;
-    }
-
-    .eyebrow {
-      width: fit-content;
-      margin: 0 0 14px;
-      padding: 8px 11px;
-      border: 1px solid rgba(31, 122, 115, 0.22);
-      border-radius: 999px;
-      background: rgba(219, 233, 223, 0.78);
-      color: var(--teal-dark);
-      font-size: 0.8rem;
-      font-weight: 850;
-      text-transform: uppercase;
-      letter-spacing: 0;
-    }
-
-    h1 {
-      max-width: 650px;
-      margin: 0;
-      font-size: 3.35rem;
-      line-height: 1;
-      font-weight: 920;
-      letter-spacing: 0;
-    }
-
-    .lead {
-      max-width: 610px;
-      margin: 18px 0 0;
-      color: var(--ink-soft);
-      font-size: 1.04rem;
-      line-height: 1.56;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 11px;
-      margin-top: 22px;
-    }
-
-    .button {
-      min-height: 46px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 12px 17px;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      font: inherit;
-      font-weight: 850;
-      text-decoration: none;
-      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-    }
-
-    .button:disabled {
-      cursor: not-allowed;
-      opacity: 0.68;
-      transform: none;
-    }
-
-    .button-primary {
-      background: var(--teal);
-      color: var(--white);
-      box-shadow: 0 18px 38px rgba(31, 122, 115, 0.28);
-    }
-
-    .button-primary:hover {
-      background: var(--teal-dark);
-    }
-
-    .button-secondary {
-      border-color: var(--line);
-      background: rgba(255, 253, 248, 0.82);
-      color: var(--ink);
-    }
-
-    .button-secondary:hover {
-      border-color: rgba(31, 122, 115, 0.34);
-      background: var(--paper-strong);
-    }
-
-    .facts {
-      width: min(720px, 100%);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .fact {
-      min-height: 96px;
-      padding: 14px;
-      box-shadow: none;
-    }
-
-    .fact span {
-      display: block;
-      margin-bottom: 7px;
-      color: var(--ink-soft);
-      font-size: 0.78rem;
-      font-weight: 760;
-    }
-
-    .fact strong {
-      display: block;
-      font-size: 0.96rem;
-      line-height: 1.34;
-    }
-
-    .side {
-      min-height: 0;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      gap: 12px;
-      align-content: center;
-    }
-
-    .panel {
-      padding: 18px;
-    }
-
-    .panel-dark {
-      background: rgba(24, 33, 31, 0.94);
-      color: var(--paper-strong);
-      box-shadow: 0 24px 60px rgba(24, 33, 31, 0.22);
-    }
-
-    .panel h2,
-    .panel h3 {
-      margin: 0;
-      letter-spacing: 0;
-    }
-
-    .panel h2 {
-      font-size: 1.46rem;
-      line-height: 1.08;
-    }
-
-    .panel h3 {
-      font-size: 1.05rem;
-      line-height: 1.16;
-    }
-
-    .panel p {
-      margin: 10px 0 0;
-      color: var(--ink-soft);
-      line-height: 1.46;
-    }
-
-    .panel-dark p {
-      color: rgba(250, 248, 241, 0.76);
-    }
-
-    .timer {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin: 15px 0 12px;
-    }
-
-    .timer strong {
-      font-size: 3.1rem;
-      line-height: 0.88;
-      color: var(--amber);
-    }
-
-    .timer span {
-      color: rgba(250, 248, 241, 0.72);
-      font-weight: 760;
-    }
-
-    .panel-dark .button-secondary {
-      border-color: rgba(250, 248, 241, 0.28);
-      background: transparent;
-      color: var(--paper-strong);
-    }
-
-    .bullets {
-      display: grid;
-      gap: 10px;
-      margin: 12px 0 0;
-    }
-
-    .bullet {
-      display: grid;
-      grid-template-columns: 32px 1fr;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .bullet-mark {
-      width: 32px;
-      height: 32px;
-      display: grid;
-      place-items: center;
-      border-radius: 8px;
-      background: rgba(31, 122, 115, 0.11);
-      color: var(--teal-dark);
-      font-weight: 900;
-    }
-
-    .bullet strong,
-    .bullet span {
-      display: block;
-    }
-
-    .bullet strong {
-      font-size: 0.95rem;
-    }
-
-    .bullet span {
-      margin-top: 2px;
-      color: var(--ink-soft);
-      font-size: 0.86rem;
-      line-height: 1.28;
-    }
-
-    .mini-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .mini {
-      min-height: 112px;
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 253, 248, 0.88);
-      backdrop-filter: blur(18px);
-    }
-
-    .mini strong,
-    .mini span {
-      display: block;
-    }
-
-    .mini strong {
-      margin-bottom: 8px;
-      font-size: 0.98rem;
-    }
-
-    .mini span {
-      color: var(--ink-soft);
-      font-size: 0.84rem;
-      line-height: 1.34;
-    }
-
-    @media (max-width: 980px) {
-      body {
-        overflow: auto;
-      }
-
-      .page {
-        height: auto;
-        min-height: 100svh;
-        overflow: visible;
-      }
-
-      .page::before {
-        background:
-          linear-gradient(180deg, rgba(251, 248, 241, 0.82) 0%, rgba(251, 248, 241, 0.98) 46%, var(--paper) 100%),
-          url("assets/softetudes-hero.png") center top / cover no-repeat;
-      }
-
-      .shell {
-        width: min(100% - 28px, 720px);
-        height: auto;
-        min-height: 100svh;
-        padding: 16px 0;
-      }
-
-      .stage {
-        grid-template-columns: 1fr;
-      }
-
-      h1 {
-        font-size: 2.75rem;
-      }
-    }
-
-    @media (max-width: 620px) {
-      body {
-        overflow: hidden;
-      }
-
-      .page {
-        height: 100svh;
-        min-height: 100svh;
-        overflow: hidden;
-      }
-
-      .shell {
-        width: min(100% - 24px, 420px);
-        height: 100%;
-        min-height: 0;
-        padding: 12px 0;
-        gap: 10px;
-      }
-
-      .topbar {
-        min-height: 56px;
-        padding: 10px;
-      }
-
-      .topbar-info {
-        display: none;
-      }
-
-      .brand-mark {
-        width: 36px;
-        height: 36px;
-      }
-
-      .stage {
-        min-height: 0;
-        gap: 10px;
-      }
-
-      .intro {
-        justify-content: start;
-        padding: 0;
-      }
-
-      .eyebrow {
-        margin-bottom: 10px;
-        padding: 7px 10px;
-        font-size: 0.69rem;
-      }
-
-      h1 {
-        font-size: 1.95rem;
-        line-height: 1.02;
-      }
-
-      .lead {
-        margin-top: 11px;
-        font-size: 0.89rem;
-        line-height: 1.38;
-      }
-
-      .actions,
-      .actions .button {
-        width: 100%;
-      }
-
-      .actions {
-        margin-top: 12px;
-        gap: 8px;
-      }
-
-      .button {
-        min-height: 40px;
-        padding: 9px 12px;
-      }
-
-      .facts {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        margin-top: 10px;
-      }
-
-      .fact {
-        min-height: auto;
-        padding: 10px;
-      }
-
-      .fact:first-child {
-        grid-column: 1 / -1;
-      }
-
-      .fact span {
-        margin-bottom: 4px;
-        font-size: 0.68rem;
-      }
-
-      .fact strong {
-        font-size: 0.82rem;
-      }
-
-      .side {
-        display: block;
-        min-height: 0;
-      }
-
-      .side .panel:not(.panel-dark),
-      .mini-grid {
-        display: none;
-      }
-
-      .panel-dark {
-        padding: 13px;
-      }
-
-      .panel h2 {
-        font-size: 1rem;
-      }
-
-      .timer {
-        margin: 8px 0;
-      }
-
-      .timer strong {
-        font-size: 2.15rem;
-      }
-
-      .panel p {
-        margin-top: 0;
-        font-size: 0.82rem;
-        line-height: 1.32;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soft Études | 92 outils de calcul pour le bâtiment</title>
+  <meta name="description" content="Calculs de chauffage, ventilation, électricité et réseaux : trois cas pratiques et 92 outils développés par Jean-Marie Cardoso.">
+  <meta property="og:title" content="Soft Études | Jean-Marie Cardoso">
+  <meta property="og:description" content="92 outils pour préparer et documenter une étude technique du bâtiment.">
+  <meta property="og:image" content="https://jean-marie-cardoso.github.io/note-de-calcul/assets/accueil.png">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
 </head>
-
 <body>
-  <main class="page" aria-labelledby="page-title">
-    <div class="shell">
-      <header class="topbar">
-        <div class="brand" aria-label="Soft Études">
-          <span class="brand-mark">SE</span>
-          <span>Soft Études</span>
+  <header>
+    <nav class="wrap" aria-label="Navigation principale">
+      <a class="brand" href="#projet"><span>SE</span> Soft Études</a>
+      <a href="#exemples">Cas pratiques</a>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#realisation">Réalisation</a>
+      <a class="guides" href="https://softetudes.fr/guides">Guides techniques</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" id="projet">
+      <div class="wrap">
+        <p class="byline">Un projet de Jean-Marie Cardoso</p>
+        <h1>Soft <span>Études</span></h1>
+        <p class="lead">92 outils pour dimensionner les installations du bâtiment et préparer vos notes de calcul.</p>
+        <div class="actions">
+          <a class="primary" href="https://softetudes.fr/">Ouvrir Soft Études</a>
+          <a href="#catalogue">Voir les 12 familles</a>
         </div>
-        <div class="topbar-info" aria-label="État du site officiel">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>Site officiel en ligne</span>
+        <div class="timer" hidden>
+          <span>Ouverture du site dans <b>30</b> s</span>
+          <button type="button">Rester ici</button>
         </div>
-      </header>
-
-      <section class="stage">
-        <div class="intro">
-          <p class="eyebrow">Passerelle GitHub vers softetudes.fr</p>
-          <h1 id="page-title">Notes de calcul, enfin accessibles depuis un vrai espace métier.</h1>
-          <p class="lead">
-            Soft Études rassemble des modules de calcul en ligne pour structurer, vérifier
-            et faire évoluer les études techniques dans une interface claire, confidentielle
-            et maintenue sur son adresse officielle.
-          </p>
-
-          <div class="actions" aria-label="Actions principales">
-            <a class="button button-primary" href="https://softetudes.fr">Ouvrir softetudes.fr</a>
-            <button class="button button-secondary" id="pause-redirect" type="button">Rester sur cette page</button>
-          </div>
-
-          <div class="facts" aria-label="Informations rapides">
-            <div class="fact">
-              <span>Destination</span>
-              <strong>https://softetudes.fr</strong>
-            </div>
-            <div class="fact">
-              <span>Dépôt public</span>
-              <strong>Présentation du projet, code source protégé.</strong>
-            </div>
-            <div class="fact">
-              <span>Confidentialité</span>
-              <strong>Saisies et calculs non mémorisés.</strong>
-            </div>
-          </div>
+      </div>
+    </section>
+    <section id="exemples" class="wrap section">
+      <div class="heading">
+        <h2>Cas pratiques</h2>
+        <div class="switch" hidden role="group" aria-label="Choisir un exemple">
+          <button type="button" aria-controls="radiateur">Radiateurs</button>
+          <button type="button" aria-controls="bilan">Bilan thermique</button>
+          <button type="button" aria-controls="vmc">Ventilation</button>
         </div>
-
-        <aside class="side" aria-label="Résumé de la passerelle">
-          <div class="panel panel-dark">
-            <h2>Redirection automatique</h2>
-            <div class="timer">
-              <strong id="countdown">30</strong>
-              <span>secondes</span>
-            </div>
-            <p id="redirect-text">Vous allez être dirigé vers la version active de Soft Études.</p>
-          </div>
-
-          <div class="panel">
-            <h3>Pourquoi cette page existe</h3>
-            <div class="bullets">
-              <div class="bullet">
-                <span class="bullet-mark">1</span>
-                <span><strong>Présenter</strong><span>Expliquer l’intention du projet sans exposer l’application complète.</span></span>
-              </div>
-              <div class="bullet">
-                <span class="bullet-mark">2</span>
-                <span><strong>Rassurer</strong><span>Clarifier le rôle du dépôt, l’adresse officielle et la confidentialité.</span></span>
-              </div>
-              <div class="bullet">
-                <span class="bullet-mark">3</span>
-                <span><strong>Orienter</strong><span>Envoyer les visiteurs vers le site de production, prêt à l’usage.</span></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="mini-grid">
-            <div class="mini">
-              <strong>Modules évolutifs</strong>
-              <span>Ajustés, complétés et vérifiés au fil des usages métier.</span>
-            </div>
-            <div class="mini">
-              <strong>Usage terrain</strong>
-              <span>Une interface pensée pour produire des résultats exploitables.</span>
-            </div>
-          </div>
-        </aside>
-      </section>
-    </div>
+      </div>
+      <article id="radiateur">
+        <div>
+          <h3>Ce radiateur suffit-il à 55/45&nbsp;°C&nbsp;?</h3>
+          <p>Pour un besoin de 1 200 W, la puissance disponible atteint 967 W. Il manque 233 W à ce régime d’eau.</p>
+          <a class="out" href="https://softetudes.fr/?module=radiateurs-regime-eau">Essayer le calcul</a>
+        </div>
+        <a href="assets/radiateur.png" aria-label="Agrandir la capture : Radiateurs">
+          <img src="assets/radiateur.png" alt="Radiateur couvrant 80,6 % des besoins de la pièce.">
+        </a>
+      </article>
+      <article id="bilan">
+        <div>
+          <h3>Quel poste pèse le plus en hiver&nbsp;?</h3>
+          <p>Ici, les cloisons représentent 43,1 % du besoin de chauffage. En été, les apports solaires par les vitrages arrivent en tête.</p>
+          <a class="out" href="https://softetudes.fr/?module=deperditions">Essayer le calcul</a>
+        </div>
+        <a href="assets/bilan.png" aria-label="Agrandir la capture : Bilan thermique">
+          <img src="assets/bilan.png" alt="Besoins par poste, dont 1 475 W pour les cloisons sur un total de 3,42 kW.">
+        </a>
+      </article>
+      <article id="vmc">
+        <div>
+          <h3>Quelle branche de VMC est la plus défavorable&nbsp;?</h3>
+          <p>La cuisine extrait quatre fois plus d’air que la salle de bains. Pourtant, dans ce réseau, c’est le parcours de la salle de bains qui demande le plus de pression.</p>
+          <a class="out" href="https://softetudes.fr/?module=vmc-individuel">Essayer le calcul</a>
+        </div>
+        <a href="assets/vmc.png" aria-label="Agrandir la capture : Ventilation">
+          <img src="assets/vmc.png" alt="Schéma du réseau de VMC avec les trois bouches, les diamètres et le caisson.">
+        </a>
+      </article>
+      <p class="note">Captures de l’application avec des données fictives. Pour une étude réelle, vérifiez les hypothèses, les prescriptions applicables et les données fabricant.</p>
+    </section>
+    <section id="catalogue">
+      <div class="wrap section">
+        <div class="heading">
+          <h2>Catalogue des outils</h2>
+          <input type="search" aria-label="Rechercher un outil ou une famille" placeholder="Rechercher un outil ou une famille" hidden>
+        </div>
+        <p role="status" id="count">92 outils · 12 familles</p>
+        <div class="families">
+        <details>
+          <summary>Air &amp; ventilation <span>14</span></summary>
+          <ul>
+            <li><a href="https://softetudes.fr/?module=gaine-air">Dimensionnement gaine circulaire / rectangulaire</a></li>
+            <li><a href="https://softetudes.fr/?module=debit-air-gaine">Débit d'air en gaine circulaire / rectangulaire</a></li>
+            <li><a href="https://softetudes.fr/?module=pdc-air">Pertes de charge réseau aéraulique</a></li>
+            <li><a href="https://softetudes.fr/?module=choix-systeme-cvc">Assistant choix système CVC</a></li>
+            <li><a href="https://softetudes.fr/?module=comparateur-systemes-cvc">Comparateur systèmes CVC</a></li>
+            <li><a href="https://softetudes.fr/?module=predimensionnement-cta-debit-air">Pré-dimensionnement CTA / débit d’air</a></li>
+            <li><a href="https://softetudes.fr/?module=potentiel-free-cooling">Potentiel free cooling</a></li>
+            <li><a href="https://softetudes.fr/?module=vmc-hygro">VMC hygro collectif</a></li>
+            <li><a href="https://softetudes.fr/?module=vmc-individuel">VMC individuel</a></li>
+            <li><a href="https://softetudes.fr/?module=desenfumage">Désenfumage mécanique - prédimensionnement</a></li>
+            <li><a href="https://softetudes.fr/?module=poids-gaine">Métré et poids de réseau aéraulique</a></li>
+            <li><a href="https://softetudes.fr/?module=acoustique-technique">Acoustique technique</a></li>
+            <li><a href="https://softetudes.fr/?module=acoustique-piece-rt60">Acoustique de pièce - RT60</a></li>
+            <li><a href="https://softetudes.fr/?module=courroies-poulies">Courroies et poulies ventilation</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Aménagement intérieur <span>1</span></summary>
+          <ul>
+            <li><a href="https://softetudes.fr/?module=calepinage-placo">Calepinage plaques de plâtre</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Chauffage et chaufferie <span>15</span></summary>
+          <ul>
+            <li><a href="https://softetudes.fr/?module=reseau-hydraulique">Débit et diamètre réseau chauffage</a></li>
+            <li><a href="https://softetudes.fr/?module=circulateur">Sélection circulateur &amp; point d'équilibre</a></li>
+            <li><a href="https://softetudes.fr/?module=vase">Vase d'expansion chauffage / eau glacée</a></li>
+            <li><a href="https://softetudes.fr/?module=pompe-bouclage-ecs">Sélection pompe de bouclage ECS</a></li>
+            <li><a href="https://softetudes.fr/?module=echangeur-plaques">Pré-dimensionnement échangeur à plaques eau/eau</a></li>
+            <li><a href="https://softetudes.fr/?module=mta-collectif">MTA collectif - réseau primaire, colonnes et stockage</a></li>
+            <li><a href="https://softetudes.fr/?module=calorifuge">Métré de calorifuge tuyauteries</a></li>
+            <li><a href="https://softetudes.fr/?module=ballon-ecs-echangeur">Dimensionnement production ECS collective / tertiaire</a></li>
+            <li><a href="https://softetudes.fr/?module=bouteille-collecteur-chaufferie">Bouteille de découplage / collecteur chauffage</a></li>
+            <li><a href="https://softetudes.fr/?module=bouteille-sans-collecteur-chaufferie">Bouteille de découplage sans collecteur chauffage</a></li>
+            <li><a href="https://softetudes.fr/?module=collecteur-sans-bouteille-chaufferie">Collecteur chauffage sans bouteille de mélange</a></li>
+            <li><a href="https://softetudes.fr/?module=circuit-direct-chaudiere-chauffage">Circuit direct chaudière chauffage</a></li>
+            <li><a href="https://softetudes.fr/?module=cascade-chaudieres">Cascade chaudières</a></li>
+            <li><a href="https://softetudes.fr/?module=separateurs-hydrauliques-pac-hybrides">Séparateurs hydrauliques PAC / hybrides</a></li>
+            <li><a href="https://softetudes.fr/?module=radiateurs-regime-eau">Puissance radiateur et régime d'eau</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Eau &amp; réseaux <span>9</span></summary>
+          <ul>
+            <li><a href="https://softetudes.fr/?module=fluides-ddv">Alimentation eau froide maison</a></li>
+            <li><a href="https://softetudes.fr/?module=debit-diametre-eau-froide">Débit et diamètre eau froide</a></li>
+            <li><a href="https://softetudes.fr/?module=volume-cuve-eau-pluie">Volume cuve récupération eau de pluie</a></li>
+            <li><a href="https://softetudes.fr/?module=pertes-singulieres-coefficient-k">Pertes singulières coefficient K</a></li>
+            <li><a href="https://softetudes.fr/?module=evacuation-maison">Évacuation EU/EV maison</a></li>
+            <li><a href="https://softetudes.fr/?module=plomberie-debits">Alimentation EF/ECS collective / ERP</a></li>
+            <li><a href="https://softetudes.fr/?module=evacuations">Évacuations EU/EV collectif / ERP</a></li>
+            <li><a href="https://softetudes.fr/?module=eaux-pluviales">Eaux pluviales collectif / ERP</a></li>
+            <li><a href="https://softetudes.fr/?module=pompe-relevage">Pompe de relevage</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Électricité <span>15</span></summary>
+          <ul>
+            <li><a href="https://softetudes.fr/?module=preconfiguration-tableau-electrique">Préconfiguration tableau électrique logement</a></li>
+            <li><a href="https://softetudes.fr/?module=bilan-puissance-electrique">Bilan puissances électriques</a></li>
+            <li><a href="https://softetudes.fr/?module=compensation-energie-reactive">Compensation énergie réactive</a></li>
+            <li><a href="https://softetudes.fr/?module=section-cable-electrique">Choix section de câble</a></li>
+            <li><a href="https://softetudes.fr/?module=intensite-mono-tri">Moteur électrique mono / triphasé</a></li>
+            <li><a href="https://softetudes.fr/?module=abonnement-electrique-necessaire">Estimation abonnement électrique nécessaire</a></li>
+            <li><a href="https://softetudes.fr/?module=photovoltaique-autoconsommation-batterie">Photovoltaïque autoconsommation / batterie</a></li>
+            <li><a href="https://softetudes.fr/?module=equilibrage-phases">Équilibrage des phases</a></li>
+            <li><a href="https://softetudes.fr/?module=choix-moteur-electrique">Choix moteur électrique</a></li>
+            <li><a href="https://softetudes.fr/?module=demarrage-moteur-electrique">Assistant démarrage moteur électrique</a></li>
+            <li><a href="https://softetudes.fr/?module=choix-transformateur-electrique">Choix transformateur électrique</a></li>
+            <li><a href="https://softetudes.fr/?module=predimensionnement-eclairage">Pré-dimensionnement éclairage</a></li>
+            <li><a href="https://softetudes.fr/?module=climatisation-armoire-electrique">Climatisation armoire électrique</a></li>
+            <li><a href="https://softetudes.fr/?module=protection-disjoncteur">Protection disjoncteur indicative</a></li>
+            <li><a href="https://softetudes.fr/?module=regimes-neutre-slt">Régimes de neutre / SLT</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Énergie <span>4</span></summary>
+          <ul>
+            <li><a href="https://softetudes.fr/?module=combustion-pci-pcs">Estimation rapide énergie chauffage</a></li>
+            <li><a href="https://softetudes.fr/?module=argus-prix-%C3%A9nergie">Argus prix énergie</a></li>
+            <li><a href="https://softetudes.fr/?module=etude-comparative-energie">Étude énergétique comparative</a></li>
+            <li><a href="https://softetudes.fr/?module=choix-pac">Assistant choix PAC</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Gaz, vapeur et air comprimé <span>6</span></summary>
+          <ul>
+            <li><a href="https://softetudes.fr/?module=gaz">Débit gaz et puissance</a></li>
+            <li><a href="https://softetudes.fr/?module=vapeur">Vapeur saturée</a></li>
+            <li><a href="https://softetudes.fr/?module=air-comprime">Tuyauterie air comprime</a></li>
+            <li><a href="https://softetudes.fr/?module=reseau-gaz">Tuyauterie gaz complète</a></li>
+            <li><a href="https://softetudes.fr/?module=dilatation-tuyauterie">Dilatation tuyauterie</a></li>
+            <li><a href="https://softetudes.fr/?module=cheminee-fumisterie">Cheminée / fumisterie</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Mécanique <span>7</span></summary>
+          <ul>
+            <li><a href="https://softetudes.fr/?module=calculs-mecaniques-atelier">Calculs mécaniques d'atelier</a></li>
+            <li><a href="https://softetudes.fr/?module=flambage-euler">Flambage Euler</a></li>
+            <li><a href="https://softetudes.fr/?module=clavettes-paralleles">Clavettes parallèles</a></li>
+            <li><a href="https://softetudes.fr/?module=developpe-pliage-grand-rayon">Développé de tôle pliée grand rayon</a></li>
+            <li><a href="https://softetudes.fr/?module=reglage-tig-matiere-epaisseur">Réglage TIG matière / épaisseur</a></li>
+            <li><a href="https://softetudes.fr/?module=reglage-soudure-arc-electrode">Réglage soudure à l'arc électrode enrobée</a></li>
+            <li><a href="https://softetudes.fr/?module=reglage-soudure-oxy-acetylene">Réglage soudure oxy-acétylène</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Sécurité incendie <span>1</span></summary>
+          <ul>
+            <li><a href="https://softetudes.fr/?module=protection-incendie-industrielle">Pré-étude comparative incendie</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Solaire thermique <span>3</span></summary>
+          <ul>
+            <li><a href="https://softetudes.fr/?module=solaire-thermique-ecs">CESI individuel - solaire ECS</a></li>
+            <li><a href="https://softetudes.fr/?module=solaire-thermique-collectif">Solaire thermique collectif ECS</a></li>
+            <li><a href="https://softetudes.fr/?module=vase-expansion-solaire">Vase d'expansion solaire thermique</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Thermique &amp; froid <span>13</span></summary>
+          <ul>
+            <li><a href="https://softetudes.fr/?module=psychro">Psychrométrie air humide</a></li>
+            <li><a href="https://softetudes.fr/?module=debit-puissance-thermique">Débit eau / puissance batterie CTA</a></li>
+            <li><a href="https://softetudes.fr/?module=deperditions">Déperditions et bilan chaud/froid</a></li>
+            <li><a href="https://softetudes.fr/?module=charge-frigorifique">Charge frigorifique / climatisation</a></li>
+            <li><a href="https://softetudes.fr/?module=reglette-pression-temperature-frigorifique">Réglette pression / température fluide frigorigène</a></li>
+            <li><a href="https://softetudes.fr/?module=diagnostic-frigorifique-hvac">Diagnostic frigorifique HVAC</a></li>
+            <li><a href="https://softetudes.fr/?module=diagnostic-split-climatisation">Diagnostic split / climatisation</a></li>
+            <li><a href="https://softetudes.fr/?module=pertes-thermiques-tuyauteries-circulaires">Pertes thermiques tuyauteries circulaires</a></li>
+            <li><a href="https://softetudes.fr/?module=chambre-froide">Bilan chambre froide</a></li>
+            <li><a href="https://softetudes.fr/?module=cop-frigorifique">COP frigorifique</a></li>
+            <li><a href="https://softetudes.fr/?module=coef-u-isolation">Parois, coefficients U et isolation</a></li>
+            <li><a href="https://softetudes.fr/?module=volume-mini-groupe-froid">Volume d'eau utile PAC / groupe froid</a></li>
+            <li><a href="https://softetudes.fr/?module=concentration-vrv">Concentration fluide VRV / DRV</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Utilitaires <span>4</span></summary>
+          <ul>
+            <li><a href="https://softetudes.fr/?module=conversions-unit%C3%A9s">Conversions d'unités</a></li>
+            <li><a href="https://softetudes.fr/?module=pouvoir-calorifique-pci-pcs">Pouvoir calorifique PCI/PCS</a></li>
+            <li><a href="https://softetudes.fr/?module=diametres-tubes-pouces-mm">Diamètres tubes / pouces-mm</a></li>
+            <li><a href="https://softetudes.fr/?module=pente-surface-toiture">Pente et surface de toiture</a></li>
+          </ul>
+        </details>
+        </div>
+      </div>
+    </section>
+    <section id="realisation" class="wrap section">
+      <h2>De la feuille Excel à l’application web</h2>
+      <p>J’ai créé Soft Études à partir de classeurs de bureau d’études. Je développe l’application et j’assure son fonctionnement sur serveur, de la vérification des calculs aux sauvegardes.</p>
+      <dl>
+        <div><dt>Développement</dt><dd>JavaScript, HTML et CSS, schémas SVG, API Node.js et Express, projets sur PostgreSQL.</dd></div>
+        <div><dt>Vérification</dt><dd>Cas de référence, tests sur ordinateur et mobile avec Puppeteer, contrôles automatisés via GitHub Actions.</dd></div>
+        <div><dt>Exploitation</dt><dd>VPS Debian, Nginx, systemd, Cloudflare, sauvegardes et suivi de disponibilité.</dd></div>
+      </dl>
+      <a class="out" href="https://github.com/jean-marie-cardoso/note-de-calcul">Présentation sur GitHub</a>
+    </section>
   </main>
-
-  <script>
-    const destination = "https://softetudes.fr";
-    const countdown = document.querySelector("#countdown");
-    const redirectText = document.querySelector("#redirect-text");
-    const pauseButton = document.querySelector("#pause-redirect");
-    let remaining = 30;
-    let redirectPaused = false;
-
-    const interval = window.setInterval(() => {
-      if (redirectPaused) {
-        return;
-      }
-
-      remaining -= 1;
-      countdown.textContent = String(remaining);
-
-      if (remaining <= 0) {
-        window.clearInterval(interval);
-        window.location.href = destination;
-      }
-    }, 1000);
-
-    pauseButton.addEventListener("click", () => {
-      redirectPaused = true;
-      window.clearInterval(interval);
-      countdown.textContent = "--";
-      redirectText.textContent = "Redirection interrompue. Vous pouvez ouvrir le site officiel quand vous le souhaitez.";
-      pauseButton.disabled = true;
-      pauseButton.textContent = "Redirection interrompue";
-    });
-  </script>
+  <footer>
+    <div class="wrap"><a href="https://github.com/jean-marie-cardoso">Jean-Marie Cardoso</a><a href="https://softetudes.fr/">softetudes.fr</a></div>
+  </footer>
 </body>
 </html>

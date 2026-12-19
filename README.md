@@ -1,42 +1,69 @@
-# softetudes.fr
+# Soft Études
 
-## Présentation
+**92 outils de calcul pour le bâtiment, répartis en 12 familles.** Développé par [Jean-Marie Cardoso](https://github.com/jean-marie-cardoso).
 
-Ce dépôt GitHub sert de point d’entrée public vers le site officiel :
+[Ouvrir Soft Études](https://softetudes.fr/) · [Parcourir les 92 outils](https://jean-marie-cardoso.github.io/note-de-calcul/#catalogue) · [Consulter les guides](https://softetudes.fr/guides)
 
-[https://softetudes.fr](https://softetudes.fr)
+J’ai conçu Soft Études à partir de classeurs Excel de bureau d’études. L’objectif : retrouver un calcul par métier ou par question, comparer des hypothèses et produire une note PDF qui explique le résultat.
 
-L’application est maintenant hébergée sur son infrastructure de production.
+[![Accueil de Soft Études : recherche et catalogue par métier](assets/accueil.png)](https://softetudes.fr/)
 
-## Confidentialité
+## Trois cas concrets
 
-Les modules de calcul ne mémorisent pas les saisies et ne sauvegardent aucun calcul. Seuls les messages envoyés volontairement via le bouton de retour peuvent être transmis.
+### Peut-on garder les radiateurs en passant à une PAC ?
 
-## Rôle du dépôt
+Dans cet exemple, la pièce demande **1 200 W**. Avec une eau à **55 °C au départ et 45 °C au retour**, le radiateur fournit environ **967 W**. Il manque donc **233 W**. Le calcul permet ensuite de comparer un autre régime d’eau ou un autre nombre d’émetteurs.
 
-Ce dépôt a pour but de :
+[![Radiateur : 967 W disponibles pour 1 200 W demandés, couverture de 80,6 %](assets/radiateur.png)](https://softetudes.fr/?module=radiateurs-regime-eau)
 
-- Présenter le projet publiquement
-- Fournir un accès rapide au site officiel
-- Centraliser la documentation et les informations générales
-- Préserver la confidentialité du code source
+[Tester le calcul radiateur](https://softetudes.fr/?module=radiateurs-regime-eau) · [Lire le guide](https://softetudes.fr/guides/radiateurs-regime-eau)
 
-## État du projet
+### Où se concentrent les déperditions ?
 
-✅ **Site officiel en ligne**
+Sur ce local fictif, les cloisons représentent **43,1 %** du besoin de chauffage. La vue été permet de repérer les apports qui pèsent le plus sur le besoin de refroidissement.
 
-Le projet reste évolutif. Les modules peuvent continuer à être ajustés, complétés et vérifiés au fil des usages métier.
+[![Bilan thermique : 3,42 kW de chauffage et 3,79 kW de froid](assets/bilan.png)](https://softetudes.fr/?module=deperditions)
 
-Adresse officielle :
+[Calculer un bilan thermique](https://softetudes.fr/?module=deperditions)
 
-[https://softetudes.fr](https://softetudes.fr)
+### Quelle branche de VMC demande le plus de pression ?
 
-## Remarques
+La cuisine a le plus grand débit. Pourtant, dans cet exemple, le parcours le plus défavorable est celui de la **salle de bains**. Le schéma relie les bouches au caisson et distingue les débits de chaque branche.
 
-Le code source complet n’est pas publié dans ce dépôt.
+[![VMC : cuisine à 120 m³/h, salle de bains et WC à 30 m³/h chacun](assets/vmc.png)](https://softetudes.fr/?module=vmc-individuel)
 
-## Auteur
+[Étudier une VMC](https://softetudes.fr/?module=vmc-individuel) · [Lire le guide](https://softetudes.fr/guides/vmc-individuel)
 
-**Jean-Marie Cardoso**
+Ces captures proviennent de l’application avec des données d’exemple. Les résultats servent au prédimensionnement. Pour un projet réel, les données du chantier, les prescriptions applicables et les caractéristiques fabricant restent à vérifier.
 
-Administrateur Réseau Junior | Infrastructure & Systèmes | Développement Web
+## Accès par métier
+
+| Famille | Outils | Exemple |
+| --- | ---: | --- |
+| Air et ventilation | 14 | [Courroies et poulies](https://softetudes.fr/?module=courroies-poulies) |
+| Aménagement intérieur | 1 | [Calepinage des plaques de plâtre](https://softetudes.fr/?module=calepinage-placo) |
+| Chauffage et chaufferie | 15 | [Sélection d’un circulateur](https://softetudes.fr/?module=circulateur) |
+| Eau et réseaux | 9 | [Pompe de relevage](https://softetudes.fr/?module=pompe-relevage) |
+| Électricité | 15 | [Section de câble](https://softetudes.fr/?module=section-cable-electrique) |
+| Énergie | 4 | [Étude énergétique comparative](https://softetudes.fr/?module=etude-comparative-energie) |
+| Gaz, vapeur et air comprimé | 6 | [Dilatation des tuyauteries](https://softetudes.fr/?module=dilatation-tuyauterie) |
+| Mécanique | 7 | [Flambage d’Euler](https://softetudes.fr/?module=flambage-euler) |
+| Sécurité incendie | 1 | [Pré-étude de protection industrielle](https://softetudes.fr/?module=protection-incendie-industrielle) |
+| Solaire thermique | 3 | [Chauffe-eau solaire individuel](https://softetudes.fr/?module=solaire-thermique-ecs) |
+| Thermique et froid | 13 | [Chambre froide](https://softetudes.fr/?module=chambre-froide) |
+| Utilitaires | 4 | [Conversions d’unités](https://softetudes.fr/?module=conversions-unit%C3%A9s) |
+
+## Mon travail sur le projet
+
+| Domaine | Réalisation |
+| --- | --- |
+| Développement web | Interfaces en HTML, CSS et JavaScript, schémas SVG liés aux résultats, recherche simultanée dans les outils et les guides. |
+| Application et données | API Node.js et Express, stockage PostgreSQL des projets enregistrés, historique des versions et partage d’études. |
+| Qualité | Cas de référence, contrôles des unités et des saisies manquantes, tests sur ordinateur et mobile avec Puppeteer, automatisation avec GitHub Actions. |
+| Administration système | Exploitation sur VPS Debian, Nginx et systemd, gestion du domaine avec Cloudflare, sauvegardes PostgreSQL et contrôles de disponibilité. |
+
+## À propos de ce dépôt
+
+Ce dépôt contient la présentation publique, les captures et la page GitHub Pages. L’application et ses moteurs de calcul sont maintenus dans un dépôt privé.
+
+Pour signaler un problème, utiliser le retour intégré à l’outil concerné. Dans un exemple public, remplacer les données réelles du projet par des valeurs fictives.

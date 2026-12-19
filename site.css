@@ -1,0 +1,128 @@
+:root {
+  --ink: #1d3035;
+  --accent: #006d64;
+  --muted: #465e65;
+  --line: #d3e1e3;
+  --paper: #f2f7f8;
+  font: 16px/1.55 system-ui, sans-serif;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, h3, p, dd { margin: 0; }
+a, button { color: inherit; text-underline-offset: 4px; }
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input { font: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+:focus-visible { outline: 3px solid #2271ba; outline-offset: 3px; }
+.wrap { width: min(1120px, 90%); margin-inline: auto; }
+nav, .brand, .actions, .timer, .heading, .switch, footer .wrap {
+  display: flex; align-items: center; flex-wrap: wrap;
+}
+nav { gap: 27px; padding-block: 16px; font-size: 15px; font-weight: 600; }
+.brand { margin-right: auto; gap: 12px; font-size: 20px; font-weight: 800; }
+.brand span { padding: 5px 9px; background: var(--ink); color: white; border-radius: 6px; font-size: 18px; }
+.guides, .out, h1 span { color: var(--accent); }
+.guides::after, .out::after, .primary::after { content: ' ↗'; }
+.intro {
+  background: #f8f6f1 url("assets/softetudes-hero.png") center 34% / cover no-repeat;
+  position: relative; isolation: isolate;
+}
+.intro::before { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / 13%); z-index: -1; }
+.intro .wrap { padding: 72px 0 42px; min-height: 445px; }
+@media (min-width: 901px) {
+  .intro .wrap { padding-left: max(0px, 14vw - (100vw - 100%) / 2); }
+  .intro .lead { max-width: min(475px, 46%); }
+}
+.byline { font-weight: 650; color: #155750; }
+h1 { font-size: 78px; line-height: 1.12; margin-block: 9px 16px; }
+.lead { font-size: 21px; max-width: min(475px, 47%); font-weight: 530; line-height: 1.45; }
+.actions { margin-top: 24px; gap: 12px 22px; font-weight: 650; }
+.actions a { padding-block: 12px; }
+.primary { padding-inline: 20px; background: var(--accent); color: white; border-radius: 6px; }
+.primary:hover { background: #00564f; text-decoration: none; }
+.timer { gap: 10px; font-size: 14px; margin-top: 12px; font-variant-numeric: tabular-nums; font-weight: 550; }
+.timer button { font-weight: 650; padding: 9px 4px; text-decoration: underline; }
+.section { padding-block: 48px; }
+.heading, footer .wrap { justify-content: space-between; gap: 18px; }
+h2 { font-size: 32px; line-height: 1.2; }
+.switch { padding: 4px; background: var(--paper); border-radius: 7px; }
+.switch button { border-radius: 5px; font-size: 15px; padding: 10px 16px; font-weight: 620; }
+.switch button:hover { background: var(--line); }
+.switch [aria-pressed=true] { background: var(--ink); color: white; }
+article { display: grid; grid-template-columns: 1fr 1.85fr; gap: 5%; align-items: center; margin-top: 30px; }
+h3 { font-size: 25px; line-height: 1.25; text-wrap: balance; }
+article p, #realisation p { color: var(--muted); margin-block: 16px; max-width: 760px; }
+.out { font-weight: 700; }
+article img { display: block; width: 100%; }
+article > a { display: grid; align-items: center; aspect-ratio: 1.94; cursor: zoom-in; }
+.note, #count { color: var(--muted); font-size: 14px; margin-top: 18px; }
+#catalogue { background: var(--paper); }
+input[type=search] { padding: 12px 16px; border: 1px solid #849b9f; border-radius: 6px; color: var(--ink); width: min(390px,100%); }
+.families { margin-top: 12px; columns: 2; column-gap: 48px; }
+details { break-inside: avoid; border-top: 1px solid #cadadc; }
+summary { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 650; padding-block: 17px; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary span { color: var(--muted); font-size: 14px; font-weight: 500; margin-left: auto; }
+summary::after { content: '+'; color: var(--accent); font-size: 22px; line-height: 1; text-align: center; width: 24px; }
+details[open] summary::after { content: '−'; }
+summary:hover { color: var(--accent); }
+ul { padding: 0; margin: 0 0 16px; list-style: none; }
+li a { display: block; color: var(--accent); padding-block: 8px; }
+dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-block: 30px; }
+dl div { border-top: 2px solid var(--accent); padding-top: 16px; }
+dt { font-weight: 700; margin-bottom: 6px; }
+dd { color: var(--muted); }
+footer { background: var(--ink); color: white; padding-block: 23px; }
+@media (min-width: 1450px) {
+  .intro .wrap { padding-block: 94px 48px; min-height: 510px; }
+}
+@media (max-width: 1190px) {
+  .intro { background-position: 30% center; }
+  .intro::before { background: rgb(255 255 255 / 39%); }
+  .intro .wrap { padding-top: 50px; min-height: 410px; }
+  h1 { font-size: 58px; }
+  .lead { font-size: 19px; }
+  .actions { font-size: 15px; }
+}
+@media (max-width: 900px) {
+  .intro { background-position: 16% center; }
+  .intro::before { background: rgb(255 255 255 / 66%); }
+  nav { gap: 12px 18px; }
+  .lead { max-width: 420px; }
+  dl, article { grid-template-columns: 1fr; gap: 22px; }
+  .families { columns: 1; }
+  .section { padding-block: 34px; }
+  article > a { width: 100%; }
+}
+@media (max-width: 760px) {
+  nav { font-size: 14px; padding-block: 12px; justify-content: space-between; }
+  .brand { margin-right: 0; }
+  .guides { order: 1; }
+  nav a:not(.brand,.guides) { order: 2; }
+  nav::after { content: ""; order: 1; flex-basis: 100%; margin-top: -12px; }
+  .intro { background-position: 27% center; }
+  .intro .wrap { min-height: 350px; padding-block: 40px 24px; }
+  .byline { font-size: 14px; }
+  h1 { font-size: 46px; }
+  .lead { font-size: 18px; }
+  h2 { font-size: 27px; }
+  h3 { font-size: 21px; }
+  .actions { gap: 6px 12px; }
+  .primary { padding-inline: 14px; }
+  .switch { width: 100%; flex-wrap: nowrap; }
+  .switch button { padding: 7px 4px; min-height: 44px; flex: 1; font-size: 13px; line-height: 1.2; }
+  .timer { font-size: 13px; gap: 6px; }
+  article { margin-top: 20px; }
+  article > a { aspect-ratio: auto; }
+  footer .wrap { font-size: 14px; }
+}
+@media (max-width: 380px) {
+  nav { font-size: 13px; gap: 12px 8px; }
+  .brand { font-size: 17px; gap: 6px; }
+  h1 { font-size: 42px; }
+  .actions { font-size: 13px; gap: 6px; }
+  .primary { padding-inline: 9px; }
+  .switch button { font-size: 12px; }
+}
