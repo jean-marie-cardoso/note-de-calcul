@@ -6,9 +6,15 @@
 
 J’ai conçu Soft Études à partir de classeurs Excel de bureau d’études. L’objectif : retrouver un calcul par métier ou par question, comparer des hypothèses et produire une note PDF qui explique le résultat.
 
-[![Accueil de Soft Études : recherche et catalogue par métier](assets/accueil.png)](https://softetudes.fr/)
+## À la une : étude énergétique comparative
 
-## Trois cas concrets
+[![Maison en coupe : chauffage et eau chaude sur Soft Études](assets/apercu.jpg)](https://softetudes.fr/etude-energetique)
+
+**Conserver la chaudière gaz ou passer à une PAC air/eau ?** Dans l’exemple du rapport, une maison fictive de 120 m² accueille quatre personnes. En tenant compte des 15 000 € de travaux, conserver la chaudière coûte 1 640 € de moins sur cinq ans. La PAC prend l’avantage la sixième année, à tarifs constants, entretien compris, hors aides et financement.
+
+[Tester la simulation](https://softetudes.fr/etude-energetique) · [Ouvrir le calculateur](https://softetudes.fr/?module=etude-comparative-energie) · [Voir le rapport PDF](https://softetudes.fr/etude-energetique/exemple.pdf)
+
+## Trois autres cas concrets
 
 ### Peut-on garder les radiateurs en passant à une PAC ?
 

@@ -4,36 +4,53 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Soft Études | 92 outils de calcul pour le bâtiment</title>
-  <meta name="description" content="Calculs de chauffage, ventilation, électricité et réseaux : trois cas pratiques et 92 outils développés par Jean-Marie Cardoso.">
-  <meta property="og:title" content="Soft Études | Jean-Marie Cardoso">
-  <meta property="og:description" content="92 outils pour préparer et documenter une étude technique du bâtiment.">
-  <meta property="og:image" content="https://jean-marie-cardoso.github.io/note-de-calcul/assets/accueil.png">
+  <meta name="description" content="Comparez le coût du chauffage sur dix ans. Découvrez l’étude énergétique comparative, quatre cas pratiques et les 92 outils de Jean-Marie Cardoso.">
+  <link rel="canonical" href="https://jean-marie-cardoso.github.io/note-de-calcul/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jean-marie-cardoso.github.io/note-de-calcul/">
+  <meta property="og:title" content="Soft Études | Étude énergétique comparative et catalogue">
+  <meta property="og:description" content="Gaz ou pompe à chaleur ? Comparez les coûts sur dix ans et explorez les 92 outils de calcul du bâtiment.">
+  <meta property="og:image" content="https://jean-marie-cardoso.github.io/note-de-calcul/assets/apercu.jpg">
+  <meta property="og:image:alt" content="Étude énergétique comparative sur Soft Études, avec une maison en coupe.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css">
   <script defer src="site.js"></script>
 </head>
 <body>
   <header>
     <nav class="wrap" aria-label="Navigation principale">
-      <a class="brand" href="#projet"><span>SE</span> Soft Études</a>
+      <a class="brand" href="#projet">Soft <span>Études</span></a>
       <a href="#exemples">Cas pratiques</a>
-      <a href="#catalogue">Catalogue</a>
+      <a href="#catalogue">Les 92 outils</a>
       <a href="#realisation">Réalisation</a>
-      <a class="guides" href="https://softetudes.fr/guides">Guides techniques</a>
+      <a class="guides" href="https://softetudes.fr/">Ouvrir Soft Études</a>
     </nav>
   </header>
   <main>
     <section class="intro" id="projet">
       <div class="wrap">
-        <p class="byline">Un projet de Jean-Marie Cardoso</p>
-        <h1>Soft <span>Études</span></h1>
-        <p class="lead">92 outils pour dimensionner les installations du bâtiment et préparer vos notes de calcul.</p>
+        <p class="byline">À la une sur Soft Études</p>
+        <h1>Étude énergétique <span>comparative</span></h1>
+        <p class="lead">Pompe à chaleur, granulés ou solaire&nbsp;? Comparez le coût des travaux, vos dépenses de chauffage et les émissions de CO₂ avant d’investir.</p>
         <div class="actions">
-          <a class="primary" href="https://softetudes.fr/">Ouvrir Soft Études</a>
-          <a href="#catalogue">Voir les 12 familles</a>
+          <a class="primary" href="https://softetudes.fr/etude-energetique">Comparer les solutions</a>
+          <a class="secondary" href="#exemples">Voir l’exemple</a>
         </div>
         <div class="timer" hidden>
           <span>Ouverture du site dans <b>30</b> s</span>
           <button type="button">Rester ici</button>
+        </div>
+        <div class="house">
+          <img src="assets/maison.webp" srcset="assets/maison-800.webp 800w, assets/maison.webp 1536w"
+            sizes="(max-width: 860px) 94vw, (min-width: 1400px) 686px, 52vw"
+            width="1536" height="1024" fetchpriority="high"
+            alt="Maison en coupe avec panneaux solaires, pompe à chaleur et ballon d’eau chaude.">
+          <a class="solar" href="https://softetudes.fr/?module=photovoltaique-autoconsommation-batterie" title="Calculer l’autoconsommation photovoltaïque"><i></i>Solaire</a>
+          <a class="pump" href="https://softetudes.fr/?module=choix-pac" title="Choisir une pompe à chaleur"><i></i>Pompe à chaleur</a>
+          <a class="tank" href="https://softetudes.fr/?module=ballon-ecs" title="Dimensionner la production d’eau chaude"><i></i>Eau chaude</a>
         </div>
       </div>
     </section>
@@ -41,11 +58,34 @@
       <div class="heading">
         <h2>Cas pratiques</h2>
         <div class="switch" hidden role="group" aria-label="Choisir un exemple">
+          <button type="button" aria-controls="energie">Gaz ou PAC</button>
           <button type="button" aria-controls="radiateur">Radiateurs</button>
           <button type="button" aria-controls="bilan">Bilan thermique</button>
           <button type="button" aria-controls="vmc">Ventilation</button>
         </div>
       </div>
+      <article id="energie">
+        <div>
+          <h3>Gaz ou pompe à chaleur&nbsp;: quand les travaux sont-ils amortis&nbsp;?</h3>
+          <p>Dans cette maison fictive de 120&nbsp;m², quatre personnes se chauffent au gaz. La PAC air/eau coûte 15&nbsp;000&nbsp;€ à installer, mais réduit les dépenses annuelles de 2&nbsp;672&nbsp;€.</p>
+          <a class="out" href="https://softetudes.fr/etude-energetique#simulation">Modifier la simulation</a>
+          <a class="pdf" href="https://softetudes.fr/etude-energetique/exemple.pdf">Consulter le rapport PDF</a>
+        </div>
+        <figure>
+          <div class="heading">
+            <figcaption>Coût cumulé, travaux compris</figcaption>
+            <div class="years" role="group" aria-label="Durée de comparaison" hidden>
+              <button type="button" value="5">5 ans</button>
+              <button type="button" value="6">6 ans</button>
+              <button type="button" value="10" aria-pressed="true">10 ans</button>
+            </div>
+          </div>
+          <div class="cost" id="gas">Chaudière gaz conservée <b>43 651 €</b><span></span></div>
+          <div class="cost" id="pac">PAC air/eau <b>31 931 €</b><span></span></div>
+          <p class="verdict" role="status">Sur 10 ans, la PAC coûte 11 720 € de moins.</p>
+          <p class="note">Chauffage, eau chaude, abonnements et entretien inclus. Tarifs constants, hors aides et financement.</p>
+        </figure>
+      </article>
       <article id="radiateur">
         <div>
           <h3>Ce radiateur suffit-il à 55/45&nbsp;°C&nbsp;?</h3>
@@ -53,7 +93,7 @@
           <a class="out" href="https://softetudes.fr/?module=radiateurs-regime-eau">Essayer le calcul</a>
         </div>
         <a href="assets/radiateur.png" aria-label="Agrandir la capture : Radiateurs">
-          <img src="assets/radiateur.png" alt="Radiateur couvrant 80,6 % des besoins de la pièce.">
+          <img src="assets/radiateur.png" width="1800" height="790" loading="lazy" alt="Radiateur couvrant 80,6 % des besoins de la pièce.">
         </a>
       </article>
       <article id="bilan">
@@ -63,7 +103,7 @@
           <a class="out" href="https://softetudes.fr/?module=deperditions">Essayer le calcul</a>
         </div>
         <a href="assets/bilan.png" aria-label="Agrandir la capture : Bilan thermique">
-          <img src="assets/bilan.png" alt="Besoins par poste, dont 1 475 W pour les cloisons sur un total de 3,42 kW.">
+          <img src="assets/bilan.png" width="1800" height="922" loading="lazy" alt="Besoins par poste, dont 1 475 W pour les cloisons sur un total de 3,42 kW.">
         </a>
       </article>
       <article id="vmc">
@@ -73,10 +113,10 @@
           <a class="out" href="https://softetudes.fr/?module=vmc-individuel">Essayer le calcul</a>
         </div>
         <a href="assets/vmc.png" aria-label="Agrandir la capture : Ventilation">
-          <img src="assets/vmc.png" alt="Schéma du réseau de VMC avec les trois bouches, les diamètres et le caisson.">
+          <img src="assets/vmc.png" width="1800" height="634" loading="lazy" alt="Schéma du réseau de VMC avec les trois bouches, les diamètres et le caisson.">
         </a>
       </article>
-      <p class="note">Captures de l’application avec des données fictives. Pour une étude réelle, vérifiez les hypothèses, les prescriptions applicables et les données fabricant.</p>
+      <p class="note">Exemples fictifs. Pour une étude réelle, vérifiez les hypothèses, les prescriptions applicables et les données fabricant.</p>
     </section>
     <section id="catalogue">
       <div class="wrap section">
@@ -170,7 +210,7 @@
           <ul>
             <li><a href="https://softetudes.fr/?module=combustion-pci-pcs">Estimation rapide énergie chauffage</a></li>
             <li><a href="https://softetudes.fr/?module=argus-prix-%C3%A9nergie">Argus prix énergie</a></li>
-            <li><a href="https://softetudes.fr/?module=etude-comparative-energie">Étude énergétique comparative</a></li>
+            <li data-keywords="chauffage gaz PAC pompe à chaleur fioul granulés solaire rentabilité économies"><a href="https://softetudes.fr/?module=etude-comparative-energie">Étude énergétique comparative</a></li>
             <li><a href="https://softetudes.fr/?module=choix-pac">Assistant choix PAC</a></li>
           </ul>
         </details>
@@ -243,7 +283,7 @@
     </section>
     <section id="realisation" class="wrap section">
       <h2>De la feuille Excel à l’application web</h2>
-      <p>J’ai créé Soft Études à partir de classeurs de bureau d’études. Je développe l’application et j’assure son fonctionnement sur serveur, de la vérification des calculs aux sauvegardes.</p>
+      <p>Je suis Jean-Marie Cardoso. J’ai créé Soft Études à partir de classeurs de bureau d’études. Je développe l’application et j’assure son fonctionnement sur serveur, de la vérification des calculs aux sauvegardes.</p>
       <dl>
         <div><dt>Développement</dt><dd>JavaScript, HTML et CSS, schémas SVG, API Node.js et Express, projets sur PostgreSQL.</dd></div>
         <div><dt>Vérification</dt><dd>Cas de référence, tests sur ordinateur et mobile avec Puppeteer, contrôles automatisés via GitHub Actions.</dd></div>
@@ -253,7 +293,7 @@
     </section>
   </main>
   <footer>
-    <div class="wrap"><a href="https://github.com/jean-marie-cardoso">Jean-Marie Cardoso</a><a href="https://softetudes.fr/">softetudes.fr</a></div>
+    <div class="wrap"><a href="https://github.com/jean-marie-cardoso">Jean-Marie Cardoso</a><a href="https://softetudes.fr/guides">Guides techniques</a><a href="https://softetudes.fr/">softetudes.fr</a></div>
   </footer>
 </body>
 </html>

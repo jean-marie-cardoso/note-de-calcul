@@ -32,15 +32,38 @@ function showExample(selected) {
   }
 }
 choices.forEach(button => button.addEventListener('click', () => showExample(button)));
-showExample(choices[0]);
+document.querySelector('.secondary').addEventListener('click', () => showExample(choices[0]));
+showExample(choices.find(button => '#' + button.getAttribute('aria-controls') === location.hash) || choices[0]);
 picker.hidden = false;
+
+// Coûts annuels de l'exemple PDF, avant arrondi à l'euro. Aucun tarif en direct.
+const years = document.querySelector('.years');
+const euros = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+function compareCosts(button) {
+  const duration = Number(button.value);
+  const gas = duration * 4365.06;
+  const pac = 15000 + duration * 1693.08;
+  for (const option of years.children) option.setAttribute('aria-pressed', String(option === button));
+  for (const [id, cost] of [['gas', gas], ['pac', pac]]) {
+    const row = document.getElementById(id);
+    row.querySelector('b').textContent = euros.format(cost);
+    row.querySelector('span').style.setProperty('--width', cost / Math.max(gas, pac) * 100 + '%');
+  }
+  const cheaper = gas < pac ? 'la chaudière gaz' : 'la PAC';
+  document.querySelector('.verdict').textContent =
+    `Sur ${duration} ans, ${cheaper} coûte ${euros.format(Math.abs(gas - pac))} de moins.`;
+}
+for (const button of years.children) button.addEventListener('click', () => compareCosts(button));
+years.hidden = false;
 
 const search = document.querySelector('#catalogue input');
 const statusLine = document.querySelector('#count');
 const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const groups = [...document.querySelectorAll('.families details')].map(element => {
   const title = element.querySelector('summary').firstChild.textContent;
-  const tools = [...element.querySelectorAll('li')].map(row => ({ row, text: normalize(title + ' ' + row.textContent) }));
+  const tools = [...element.querySelectorAll('li')].map(row => ({
+    row, text: normalize([title, row.textContent, row.dataset.keywords].join(' '))
+  }));
   return { element, tools, badge: element.querySelector('summary span') };
 });
 function filter() {
